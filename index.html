@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Privacy & Reputation Proposal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .author {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-buttons {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-tertiary {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 20px 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .section-header .fa {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+
+        .section-content {
+            padding: 25px;
+        }
+
+        .point {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #9b59b6;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .point:hover {
+            background: #e9ecef;
+            transform: translateX(8px);
+            border-left-color: #e74c3c;
+        }
+
+        .point-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .point-description {
+            color: #555;
+            line-height: 1.7;
+            padding-left: 25px;
+        }
+
+        .special-symbols {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .client-ready-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .printable-badge {
+            position: absolute;
+            top: 65px;
+            right: 20px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Success Message Styles */
+        .success-message {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced visual elements */
+        .security-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .priority-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                background: white;
+            }
+            
+            .action-buttons {
+                display: none;
+            }
+            
+            .client-ready-badge,
+            .printable-badge {
+                display: none;
+            }
+            
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header .subtitle {
+                font-size: 1rem;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .section-content {
+                padding: 20px 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+            
+            .client-ready-badge,
+            .printable-badge {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 5px;
+                display: inline-flex;
+            }
+
+            .point-description {
+                padding-left: 0;
+            }
+
+            .author {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        /* Icon animations */
+        .section-header .fa {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hover effects for icons */
+        .point:hover .special-symbols {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-shield-alt"></i>
+                Online Privacy & Reputation Proposal
+            </h1>
+            <p class="subtitle">Clear step-by-step plan for removing public info and deleting Instagram</p>
+        </div>
+        
+        <div class="author">
+            <i class="fas fa-user-tie"></i>
+            Prepared by ASHIKUR RAHMAN
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="copyText()">
+                <i class="fas fa-copy"></i>
+                Copy Text
+            </button>
+            <button class="btn btn-secondary" onclick="downloadDocx()">
+                <i class="fas fa-file-word"></i>
+                Download .docx
+            </button>
+            <button class="btn btn-tertiary" onclick="printPDF()">
+                <i class="fas fa-print"></i>
+                Print/Save PDF
+            </button>
+        </div>
+        
+        <div id="success-message" class="success-message">
+            <i class="fas fa-check-circle"></i>
+            Action completed successfully!
+        </div>
+        
+        <div class="content" id="content">
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Hook (Quick Summary)</span>
+                </div>
+                <div class="section-content">
+                    <div class="point">
+                        <div class="point-description">
+                            <span class="special-symbols"><i class="fas fa-star"></i></span> I will remove your <strong>name, photos, profiles, and social media public information</strong> from Google search results and hosting sites — and assist in <strong>permanently deleting your Instagram account</strong>.
+                            <span class="security-indicator">
+                                <i class="fas fa-lock"></i>
+                                Secure Process
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-tasks"></i>
+                    <span>Step-by-Step Work Plan</span>
+                </div>
+                <div class="section-content">
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-search"></i>
+                            Initial Audit & Information Collection
+                        </div>
+                        <div class="point-description">
+                            I will search Google and Google Images using your name, email, phone number, and usernames to identify all public results. I will document the URLs with screenshots in a report.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fab fa-google"></i>
+                            Google Search Result Removal
+                            <span class="priority-tag">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                High Priority
+                            </span>
+                        </div>
+                        <div class="point-description">
+                            For sensitive or personal information (such as phone, email, address, or inappropriate images), I will submit removal requests via Google's official removal tool.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-envelope"></i>
+                            Website Owners / Platforms Contact
+                        </div>
+                        <div class="point-description">
+                            If Google cannot remove certain content, I will directly contact the website owners or platform administrators to request deletion or apply privacy requests.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-users-cog"></i>
+                            Social Media Cleanup
+                        </div>
+                        <div class="point-description">
+                            I will help tighten privacy settings on your social accounts and guide you in deleting or archiving profiles when necessary.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fab fa-instagram"></i>
+                            Instagram Account Deletion
+                            <span class="priority-tag">
+                                <i class="fas fa-trash-alt"></i>
+                                Permanent
+                            </span>
+                        </div>
+                        <div class="point-description">
+                            I will handle the process of permanently deleting your Instagram account (you may provide login details, or I will guide you step by step so you can delete it securely yourself). Before deletion, I can back up your account data if required.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-database"></i>
+                            People-Search / Data-Broker Removal
+                        </div>
+                        <div class="point-description">
+                            I will submit removal requests to data-broker sites (e.g., BeenVerified, Spokeo) so that your information is not redistributed.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-eye"></i>
+                            Monitoring & Follow-up
+                        </div>
+                        <div class="point-description">
+                            After completion, I will monitor for 1–2 months to ensure no new unwanted content appears, and take further actions if needed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-handshake"></i>
+                    <span>Responsibilities (What I Need from You & What I'll Do)</span>
+                </div>
+                <div class="section-content">
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-user"></i>
+                            From You:
+                        </div>
+                        <div class="point-description">
+                            Login details (only if you want me to directly delete Instagram), your full name / old usernames / associated email & phone numbers, any priority URLs or websites you want removed urgently.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-user-shield"></i>
+                            From Me:
+                        </div>
+                        <div class="point-description">
+                            I will create a worklist for each URL, maintain screenshots and proof of every request/email submission, and provide regular status updates and a final completion report.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Important Notes</span>
+                </div>
+                <div class="section-content">
+                    <div class="point">
+                        <div class="point-description">
+                            <span class="special-symbols"><i class="fas fa-info-circle"></i></span> Google does not always remove all content—sometimes the hosting site owner's permission is required.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-description">
+                            <span class="special-symbols"><i class="fas fa-exclamation-triangle"></i></span> Once an Instagram account is deleted, it <strong>cannot be recovered</strong>—a backup is highly recommended.
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-description">
+                            <span class="special-symbols"><i class="fas fa-clock"></i></span> The entire process may take <strong>several days to a few weeks</strong>, depending on review times and approvals.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-rocket"></i>
+                    <span>Next Step (To Get Started)</span>
+                </div>
+                <div class="section-content">
+                    <div class="point">
+                        <div class="point-description">
+                            <span class="special-symbols"><i class="fas fa-arrow-right"></i></span> If you would like me to proceed, please provide the following details:
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-id-card"></i>
+                            Full name (as it appears in search results)
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-at"></i>
+                            Emails / phone numbers / Instagram username
+                        </div>
+                    </div>
+                    
+                    <div class="point">
+                        <div class="point-title">
+                            <i class="fas fa-link"></i>
+                            Any specific URLs you already know and want removed as a priority
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSuccessMessage() {
+            const message = document.getElementById('success-message');
+            message.classList.add('show');
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+
+        function copyText() {
+            const content = document.getElementById('content');
+            const textContent = content.innerText;
+            
+            navigator.clipboard.writeText(textContent).then(() => {
+                showSuccessMessage();
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                // Fallback method
+                const textArea = document.createElement('textarea');
+                textArea.value = textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showSuccessMessage();
+            });
+        }
+
+        function printPDF() {
+            window.print();
+        }
+
+        function downloadDocx() {
+            // Create the document content in a format suitable for download
+            const content = `
+ONLINE PRIVACY & REPUTATION PROPOSAL
+Prepared by ASHIKUR RAHMAN — Clear step-by-step plan for removing public info and deleting Instagram
+
+➤ Hook (Quick Summary)
+✦ I will remove your name, photos, profiles, and social media public information from Google search results and hosting sites — and assist in permanently deleting your Instagram account.
+
+➤ Step-by-Step Work Plan
+
+✦ Initial Audit & Information Collection — I will search Google and Google Images using your name, email, phone number, and usernames to identify all public results. I will document the URLs with screenshots in a report.
+
+✦ Google Search Result Removal — For sensitive or personal information (such as phone, email, address, or inappropriate images), I will submit removal requests via Google's official removal tool.
+
+✦ Website Owners / Platforms Contact — If Google cannot remove certain content, I will directly contact the website owners or platform administrators to request deletion or apply privacy requests.
+
+✦ Social Media Cleanup — I will help tighten privacy settings on your social accounts and guide you in deleting or archiving profiles when necessary.
+
+✦ Instagram Account Deletion — I will handle the process of permanently deleting your Instagram account (you may provide login details, or I will guide you step by step so you can delete it securely yourself). Before deletion, I can back up your account data if required.
+
+✦ People-Search / Data-Broker Removal — I will submit removal requests to data-broker sites (e.g., BeenVerified, Spokeo) so that your information is not redistributed.
+
+✦ Monitoring & Follow-up — After completion, I will monitor for 1–2 months to ensure no new unwanted content appears, and take further actions if needed.
+
+➤ Responsibilities (What I Need from You & What I'll Do)
+
+✦ From You: Login details (only if you want me to directly delete Instagram), your full name / old usernames / associated email & phone numbers, any priority URLs or websites you want removed urgently.
+
+✦ From Me: I will create a worklist for each URL, maintain screenshots and proof of every request/email submission, and provide regular status updates and a final completion report.
+
+➤ Important Notes
+
+✦ Google does not always remove all content—sometimes the hosting site owner's permission is required.
+
+✦ Once an Instagram account is deleted, it cannot be recovered—a backup is highly recommended.
+
+✦ The entire process may take several days to a few weeks, depending on review times and approvals.
+
+➤ Next Step (To Get Started)
+✦ If you would like me to proceed, please provide the following details:
+
+✦ Full name (as it appears in search results)
+
+✦ Emails / phone numbers / Instagram username
+
+✦ Any specific URLs you already know and want removed as a priority
+            `;
+
+            const blob = new Blob([content], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Online_Privacy_Reputation_Proposal.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showSuccessMessage();
+        }
+
+        // Add smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add entrance animations to sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.5s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
